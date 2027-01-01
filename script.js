@@ -108,7 +108,7 @@ function main(){
         playScreen.classList.remove("hidden")
 
         clearInterval(moleTimer)   // stop any old spawner
-        moleTimer = setInterval(reswaper, 1000)
+        moleTimer = setInterval(reswaper, 500)
         timeLeft = 30
         timeDisplay.textContent = timeLeft
         clearInterval(countdownTimer)
