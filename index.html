@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Whack-A-Mole</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Start Screen -->
+    <div id = "start-screen" class="screen">
+        <h1>Whack-A-Mole</h1>
+        <p>Click the moles as they pop up! you have 30 seconds to score aas many points as possible.</p>
+        <button id="start-btn">Start Game</button>
+    </div>
+    <!-- Play Screen -->
+     <div id = "play-screen" class="screen hidden">
+        <p>Score: <span id = "score">0</span></p>
+        <p>Time: <span id="time">30</span></p>
+        <!-- Inner-div: game-board -->
+         <div id = "game-board">
+            <!-- with the help of createElement and ClassList.add("classname") and 
+            appendChild we create a tag and given directly inside game-board and we use 
+            for range loop to create n-holes according we can see it in elements 
+            section in inspection -->
+         </div>
+     </div>
+     <!-- End Screen -->
+      <div id = "end-screen" class="screen hidden">
+        <h2>Game Over !</h2>
+        <p>Your score: <span id = "final-score">0</span></p>
+        <button id = "restart-btn">Play Again</button>
+      </div>
+      <script src = "script.js"></script>
+</body>
+</html>

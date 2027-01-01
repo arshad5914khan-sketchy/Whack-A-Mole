@@ -1,0 +1,108 @@
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #5a6fe0, #6a459c);
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+.screen {
+    width: min(450px, 90%);
+    padding: 40px 20px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+button {
+    padding: 12px 28px;
+    font-size: 18px;
+    color: white;
+    background: #4c5bc9;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+span {
+    color: #5a6fe0;
+    font-size: 1.4em;
+    font-weight: bold;
+}
+.hole{
+    width:120px;
+    height:120px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 40%, #5c3a21 0%, #2a180c 100%);
+    position:relative;
+    overflow: hidden;
+    box-shadow: inset 0px 8px 16px 0px rgba(0, 0, 0, 0.8);
+}
+
+#game-board {
+    display: grid;
+    grid-template-columns: repeat(3, 120px);
+    justify-content: center;
+    gap: 20px;
+}
+
+.mole{
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background-color: brown;
+
+    position: absolute;
+    bottom: -90px;
+    left: 50%;
+    transform: translateX(-50%);
+    transition: all 0.3s ease;
+}
+.hole.active .mole {
+    bottom: 15px;
+}
+
+.hidden{
+    display:none;
+}
+
+.mole {
+    background: radial-gradient(circle at 40% 30%, #8b4a32, #4a2012);
+    z-index: 1;
+}
+
+.mole::before,
+.mole::after {
+    content: "";
+    position: absolute;
+    top: 35%;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: black;
+}
+.mole::before { left: 28%; }
+.mole::after  { right: 28%; }
+
+.hole::after {
+    content: "";
+    position: absolute;
+    bottom: 12px;
+    left: 12%;
+    width: 76%;
+    height: 22px;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.35);
+}
+
+@media (max-width: 420px) {
+    .screen { padding: 40px 10px; }
+    #game-board { grid-template-columns: repeat(3, 80px); gap: 12px; }
+    .hole { width: 80px; height: 80px; }
+    .mole { width: 60px; height: 60px; bottom: -60px; }
+    .hole.active .mole { bottom: 10px; }
+}
+
